@@ -22,7 +22,7 @@ group_P = "Option\(\'(.*)\'"
 from icu.config.default import default_input, default_overlay, default_config, default_pump, default_scale, default_tracking, default_warning_light, default_target
 
 DEFAULT_KEYS = {"scale": default_scale("<K>"), 
-                "warning_light": default_warning_light("<K>", "0/1"),
+                "warning_light": default_warning_light(state="0/1", key="<K>"),
                 "target": default_target(),
                 "pump": default_pump(),
                 "main": default_config(),

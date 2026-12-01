@@ -121,9 +121,9 @@ target_options = dict(
 
 warninglight_options = dict(
     schedule            = Option('warning_light', validate_schedule),   # event schedule. Each event switches the light to the undesired state (off for WarningLight:0 and on for WarningLight:1)
-    grace               = Option('warning_light', is_type(int, float)), # grace period (the time after which the light may turn on/off after a user has clicked)
-    key                 = Option('warning_light', is_type(str)),        # key-binding shortcut, may be used instead of clicking
-    state               = Option('warning_light', is_type(int)),        # initial state (on or off)
+    grace               = Option('warning_light', is_type(int, float)), # grace period (seconds after user interaction before a switch event can change the light to the undesired state)
+    key                 = Option('warning_light', is_type(str)),        # key-binding shortcut, may be used instead of clicking (<F5> for WarningLight:0, <F6> for WarningLight:1)
+    state               = Option('warning_light', is_type(int)),        # initial state (0 = off, 1 = on; WarningLight:0 defaults to 1, WarningLight:1 defaults to 0)
     on_colour           = Option('warning_light', is_type(str)),        # cosmetic, colour of the on state
     off_colour          = Option('warning_light', is_type(str)),        # cosmetic, colour of the off state
     outline_colour      = Option('warning_light', is_type(str)),        # cosmetic, colour of the outline 
