@@ -599,7 +599,29 @@ class CanvasWidget(BaseComponent):
         #self.canvas.coords(self.components['background'].component, x1, y1, x1 + width, y1 + height)
  
 
+    def _debug_bounds(self):
+        bg = self.components.get('background')
+        if bg is not None:
+            return (bg.x, bg.y, bg.x + bg.width, bg.y + bg.height)
+        return (self.x, self.y, self.x + self.width, self.y + self.height)
+
+    def _update_debug(self, _=None):
+        if self.__debug is not None:
+            x1, y1, x2, y2 = self._debug_bounds()
+            self.__debug.position = (x1, y1)
+            self.__debug.size = (x2 - x1, y2 - y1)
+            self.__debug.front()
+
     def debug(self):
-        self.__debug = SimpleComponent(self.canvas, self.canvas.create_rectangle(self.x, self.y, self.x+self.width, self.y+self.height, width=3, outline='green'))
+        if self.__debug is None:
+            x1, y1, x2, y2 = self._debug_bounds()
+            self.__debug = SimpleComponent(
+                self.canvas,
+                self.canvas.create_rectangle(x1, y1, x2, y2, width=3, outline='green'),
+            )
+            self.observe('position', self._update_debug)
+            self.observe('size', self._update_debug)
+        else:
+            self._update_debug()
 
         
