@@ -240,6 +240,7 @@ class GlobalEventCallback:
                 for event in _event_iterator(source):
                     #print(" -- EXTERNAL:", event)
                     if event is not None and event.dst in self.sinks:
+                        event.name = next_name()
                         self.sinks[event.dst].sink(event)
                         if self.logger is not None:
                             #print("LOG EVENT", event)
