@@ -22,7 +22,10 @@ class MainPanel(tk.Canvas, EventCallback):
         #create banners
         layout_manager = SimpleLayoutManager(inner_sep=0)
         layout_manager = None
-        self.__main = CanvasWidget(self, x=OUTER_PADDING, y=OUTER_PADDING, width=width-OUTER_PADDING*2, height=width-OUTER_PADDING*2, layout_manager=layout_manager)
+        main_width = max(1, width - OUTER_PADDING * 2)
+        main_height = max(1, height - OUTER_PADDING * 2)
+        self._aspect_ratio = main_width / main_height
+        self.__main = CanvasWidget(self, x=OUTER_PADDING, y=OUTER_PADDING, width=main_width, height=main_height, layout_manager=layout_manager)
 
         
         self.top_frame = CanvasWidget(self)
@@ -77,7 +80,19 @@ class MainPanel(tk.Canvas, EventCallback):
         #print(event.width, event.height)
         if self.winfo_width() != event.width or self.winfo_height() != event.height:
             self.config(width=event.width, height=event.height)
-            self.__main.size = (event.width-OUTER_PADDING*2, event.height-OUTER_PADDING*2)
+            avail_w = max(1, event.width - OUTER_PADDING * 2)
+            avail_h = max(1, event.height - OUTER_PADDING * 2)
+            if avail_w / avail_h > self._aspect_ratio:
+                new_h = avail_h
+                new_w = new_h * self._aspect_ratio
+            else:
+                new_w = avail_w
+                new_h = new_w / self._aspect_ratio
+            self.__main.size = (new_w, new_h)
+            self.__main.position = (
+                (event.width - new_w) / 2,
+                (event.height - new_h) / 2,
+            )
             self.pack()
 
     def overlay(self, component):
